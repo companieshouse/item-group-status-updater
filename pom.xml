@@ -5,7 +5,7 @@
     <parent>
         <groupId>uk.gov.companieshouse</groupId>
         <artifactId>companies-house-parent</artifactId>
-		<version>2.1.15</version>
+		<version>3.0.0</version>
         <relativePath/>
     </parent>
 
@@ -38,7 +38,7 @@
 		<wiremock.version>3.13.2</wiremock.version>
 
 		<test-containers.version>2.0.5</test-containers.version>
-		<handlebars.version>4.5.0</handlebars.version>
+		<handlebars.version>4.5.2</handlebars.version>
 		<skip.unit.tests>false</skip.unit.tests>
 		<skip.integration.tests>false</skip.integration.tests>
 		<sonar.coverage.jacoco.xmlReportPaths>${project.basedir}/target/site/jacoco/jacoco.xml,
@@ -48,6 +48,12 @@
 		<mokito-core.version>5.18.0</mokito-core.version>
 		<mokito-inline.version>5.2.0</mokito-inline.version>
 		<avro.version>1.12.1</avro.version>
+		<jackson2.version>2.22.3</jackson2.version>
+		<jackson3.version>3.1.7</jackson3.version>
+		<kotlin.version>2.4.20</kotlin.version>
+		<lz4-java.version>1.11.4</lz4-java.version>
+		<snappy-java.version>1.1.10.9</snappy-java.version>
+		<guava.version>33.7.2-jre</guava.version>
 		<opentelemetry-version>2.30.0</opentelemetry-version>
 		<opentelemetry-logback-appender.version>2.30.0-alpha</opentelemetry-logback-appender.version>
         <commons.lang.version>3.19.0</commons.lang.version>
@@ -71,6 +77,35 @@
 
 	<dependencyManagement>
 		<dependencies>
+		<dependency>
+			<groupId>at.yawk.lz4</groupId>
+			<artifactId>lz4-java</artifactId>
+			<version>${lz4-java.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.xerial.snappy</groupId>
+			<artifactId>snappy-java</artifactId>
+			<version>${snappy-java.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.google.guava</groupId>
+			<artifactId>guava</artifactId>
+			<version>${guava.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.fasterxml.jackson</groupId>
+			<artifactId>jackson-bom</artifactId>
+			<version>${jackson2.version}</version>
+			<type>pom</type>
+			<scope>import</scope>
+		</dependency>
+		<dependency>
+			<groupId>tools.jackson</groupId>
+			<artifactId>jackson-bom</artifactId>
+			<version>${jackson3.version}</version>
+			<type>pom</type>
+			<scope>import</scope>
+		</dependency>
 		<dependency>
 			<groupId>io.opentelemetry.instrumentation</groupId>
 			<artifactId>opentelemetry-instrumentation-bom</artifactId>
@@ -372,21 +407,21 @@
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
             <artifactId>kotlin-stdlib</artifactId>
-            <version>2.1.21</version>
+			<version>${kotlin.version}</version>
         </dependency>
 
         <!-- CVE-2020-29582 -->
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
             <artifactId>kotlin-stdlib-jdk7</artifactId>
-            <version>2.1.21</version>
+			<version>${kotlin.version}</version>
         </dependency>
 
         <!-- CVE-2020-29582 -->
         <dependency>
             <groupId>org.jetbrains.kotlin</groupId>
             <artifactId>kotlin-stdlib-jdk8</artifactId>
-            <version>2.1.21</version>
+			<version>${kotlin.version}</version>
         </dependency>
 
         <dependency>
